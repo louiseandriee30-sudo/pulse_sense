@@ -316,7 +316,19 @@ class _AlertsTabState extends State<AlertsTab> {
                       label: Text(filter),
                       selected: _filter == filter,
                       onSelected: (_) => setState(() => _filter = filter),
-                      selectedColor: AppColors.navy.withValues(alpha: .1),
+                      selectedColor: AppColors.softOrange,
+                      side: BorderSide(
+                        color: _filter == filter
+                            ? AppColors.orange
+                            : AppColors.border,
+                      ),
+                      labelStyle: TextStyle(
+                        color: _filter == filter
+                            ? AppColors.navy
+                            : AppColors.muted,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12,
+                      ),
                     ),
                   ),
                 )
@@ -591,7 +603,7 @@ class PatientCard extends StatelessWidget {
     final color = statusColor(patient.status);
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -812,15 +824,23 @@ class SummaryCard extends StatelessWidget {
         : AppColors.navy;
     return Card(
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+        padding: const EdgeInsets.fromLTRB(8, 14, 8, 12),
         child: Column(
           children: [
-            Icon(icon, size: 19, color: color),
-            const SizedBox(height: 6),
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: .1),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(icon, size: 20, color: color),
+            ),
+            const SizedBox(height: 9),
             Text(
               value,
               style: TextStyle(
-                fontSize: 20,
+                fontSize: 22,
                 height: 1.1,
                 fontWeight: FontWeight.w800,
                 color: color,
@@ -855,7 +875,7 @@ class SectionHeading extends StatelessWidget {
         style: const TextStyle(
           color: AppColors.text,
           fontWeight: FontWeight.w700,
-          fontSize: 17,
+          fontSize: 18,
         ),
       ),
       if (subtitle != null) ...[
@@ -877,10 +897,11 @@ class StatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
     decoration: BoxDecoration(
       color: color.withValues(alpha: .1),
       borderRadius: BorderRadius.circular(20),
+      border: Border.all(color: color.withValues(alpha: .18)),
     ),
     child: Text(
       label,
@@ -999,7 +1020,10 @@ class _PageHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 4),
-        Text(subtitle, style: const TextStyle(color: Colors.white70)),
+        Text(
+          subtitle,
+          style: const TextStyle(color: Colors.white70, fontSize: 13),
+        ),
       ],
     ),
   );

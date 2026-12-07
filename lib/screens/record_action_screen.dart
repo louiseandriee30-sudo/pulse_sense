@@ -43,7 +43,11 @@ class _RecordActionScreenState extends State<RecordActionScreen> {
     if (!_formKey.currentState!.validate()) return;
     if (_selectedActions.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Select at least one action performed.')),
+        const SnackBar(
+          content: Text('Select at least one action performed.'),
+          backgroundColor: AppColors.red,
+          behavior: SnackBarBehavior.floating,
+        ),
       );
       return;
     }
@@ -201,8 +205,21 @@ class _RecordActionScreenState extends State<RecordActionScreen> {
                           _selectedActions.remove(action);
                         }
                       }),
-                      selectedColor: AppColors.navy.withValues(alpha: .12),
-                      checkmarkColor: AppColors.navy,
+                      selectedColor: AppColors.softOrange,
+                      checkmarkColor: AppColors.orange,
+                      side: BorderSide(
+                        color: _selectedActions.contains(action)
+                            ? AppColors.orange
+                            : AppColors.border,
+                      ),
+                      labelStyle: TextStyle(
+                        color: _selectedActions.contains(action)
+                            ? AppColors.navy
+                            : AppColors.text,
+                        fontWeight: _selectedActions.contains(action)
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                      ),
                     ),
                   )
                   .toList(),
@@ -239,6 +256,7 @@ class _RecordActionScreenState extends State<RecordActionScreen> {
               ),
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.orange,
+                foregroundColor: AppColors.text,
                 minimumSize: const Size.fromHeight(50),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(13),

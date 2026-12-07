@@ -301,7 +301,9 @@ class _PatientDetailsScreenState extends State<PatientDetailsScreen> {
                 : null,
             style: FilledButton.styleFrom(
               backgroundColor: AppColors.orange,
+              foregroundColor: AppColors.text,
               disabledBackgroundColor: AppColors.green,
+              disabledForegroundColor: Colors.white,
               minimumSize: const Size.fromHeight(50),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(13),
@@ -364,14 +366,27 @@ class _VitalCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Card(
     child: Padding(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, size: 17, color: AppColors.navyLight),
-              const SizedBox(width: 5),
+              Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  color: (alert ? AppColors.orange : AppColors.green)
+                      .withValues(alpha: .1),
+                  borderRadius: BorderRadius.circular(9),
+                ),
+                child: Icon(
+                  icon,
+                  size: 17,
+                  color: alert ? AppColors.orange : AppColors.green,
+                ),
+              ),
+              const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   label,

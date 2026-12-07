@@ -84,18 +84,36 @@ class _PulseSenseAppState extends State<PulseSenseApp> {
             ),
           );
         }
-        if (_caregiverName == null) {
-          return LoginScreen(
-            onLogin: (name) => setState(() => _caregiverName = name),
-          );
-        }
-        return HomeScreen(
-          caregiverName: _caregiverName!,
-          statuses: {for (final p in samplePatients) p.id: _statusFor(p)},
-          logs: _logs,
-          onLogout: () => setState(() => _caregiverName = null),
-          onStatusChanged: _setAlertStatus,
-          onLogSaved: _saveLog,
+        final screen = _caregiverName == null
+            ? LoginScreen(
+                onLogin: (name) => setState(() => _caregiverName = name),
+              )
+            : HomeScreen(
+                caregiverName: _caregiverName!,
+                statuses: {for (final p in samplePatients) p.id: _statusFor(p)},
+                logs: _logs,
+                onLogout: () => setState(() => _caregiverName = null),
+                onStatusChanged: _setAlertStatus,
+                onLogSaved: _saveLog,
+              );
+        return AnimatedSwitcher(
+          duration: const Duration(milliseconds: 320),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          transitionBuilder: (child, animation) => FadeTransition(
+            opacity: animation,
+            child: SlideTransition(
+              position: Tween<Offset>(
+                begin: const Offset(0.015, 0),
+                end: Offset.zero,
+              ).animate(animation),
+              child: child,
+            ),
+          ),
+          child: KeyedSubtree(
+            key: ValueKey(_caregiverName == null ? 'login' : 'dashboard'),
+            child: screen,
+          ),
         );
       },
     ),
